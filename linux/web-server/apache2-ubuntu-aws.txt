@@ -1,0 +1,72 @@
+
+login
+AWS Academy Learner Lab
+Modules
+Meluncurkan AWS Academy Learner Lab
+Aggree
+Start Lab (jika lama tidak hijau, refresh2 aja)
+Klik icon hijau
+
+Search EC2
+    instance
+    Launch instance
+        Name: Bebas
+        OS (operating system): Ubuntu
+        key pair: vockey
+        Network setting: centang https dan http
+        Launch instance
+
+Kembali ke Instance.
+pilih instance yg dibuat.
+connect -> connect
+
+    ketikkan perintah berikut di terminal:
+        cd /usr/share
+        ls
+
+
+    sudo su
+
+    rm /etc/apt/sources.list.d/ubuntu.sources
+    nano /etc/apt/sources.list.d/ubuntu.sources
+
+
+    Types: deb
+    URIs: http://kartolo.sby.datautama.net.id/ubuntu/
+    Suites: noble noble-updates noble-backports
+    Components: main universe restricted multiverse
+    Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+
+
+    apt update
+    apt install apache2
+    cd /etc/apache2/sites-available
+    ls
+    cp 000-default.conf web1.conf
+    ls
+    nano web1.conf
+        hilangkan # didepan server name
+        ganti servername menjadi servername web1.com
+        ganti DocumentRoot /var/www/html menjadi DocumentRoot /var/www/web1
+
+        ctrl + x, y, enter
+
+    cd ..
+    ls
+    ls sites-available
+    ls sites-enabled
+    a2dissite 000-default.conf
+    ls sites-enabled
+    a2ensite web1.conf
+    ls sites-enabled
+
+    mkdir /var/www/web1
+    cd /var/www/web1
+    nano index.html
+        isi dengan </h1>ini web ku</h1>
+        ctrl + x, y, enter 
+
+    systemctl restart apache2
+
+
+Kembali ke instance, pilih instance -> details -> public ipv4 address
